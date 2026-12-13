@@ -6,7 +6,7 @@ const PORT = 3000;
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-    res.send('<h1>BMI Calculator</h1>');
+    res.sendFile(__dirname + '/index.html');
 });
 
 app.listen(PORT, '127.0.0.1', () => {
