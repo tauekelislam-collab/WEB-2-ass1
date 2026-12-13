@@ -4,28 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BMI Calculator</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-    <h1>BMI Calculator</h1>
+    <div class="container">
 
-    <form action="/calculate-bmi" method="POST">
+        <h1>BMI Calculator</h1>
 
-        <label for="weight">Weight (kg):</label>
-        <input type="number" id="weight" name="weight"
-               step="any" required>
+        <p class="subtitle">
+            Calculate your Body Mass Index
+        </p>
 
-        <br><br>
+        <form action="/calculate-bmi" method="POST">
 
-        <label for="height">Height (m):</label>
-        <input type="number" id="height" name="height"
-               step="any" required>
+            <div class="input-group">
+                <label for="weight">Weight (kg)</label>
 
-        <br><br>
+                <input
+                    type="number"
+                    id="weight"
+                    name="weight"
+                    placeholder="Enter your weight"
+                    step="any"
+                    required
+                >
+            </div>
 
-        <button type="submit">Calculate BMI</button>
+            <div class="input-group">
+                <label for="height">Height (m)</label>
 
-    </form>
+                <input
+                    type="number"
+                    id="height"
+                    name="height"
+                    placeholder="Enter your height"
+                    step="any"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Calculate BMI
+            </button>
+
+        </form>
+
+    </div>
 
 </body>
 </html>
