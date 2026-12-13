@@ -8,7 +8,31 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
     res.sendFile(__dirname + '/index.html');
 });
+app.post('/calculate-bmi', (req, res) => {
+    const weight = Number(req.body.weight);
+    const height = Number(req.body.height);
 
+    const bmi = weight / (height * height);
+
+    let category;
+
+    if (bmi < 18.5) {
+        category = 'Underweight';
+    } else if (bmi < 25) {
+        category = 'Normal weight';
+    } else if (bmi < 30) {
+        category = 'Overweight';
+    } else {
+        category = 'Obese';
+    }
+
+    res.send(`
+        <h1>Your BMI Result</h1>
+        <h2>BMI: ${bmi.toFixed(2)}</h2>
+        <h3>Category: ${category}</h3>
+        <a href="/">Calculate Again</a>
+    `);
+});
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`Server is running on http://127.0.0.1:${PORT}`);
 });
