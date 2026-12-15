@@ -99,6 +99,6 @@ app.post('/calculate-bmi', (req, res) => {
     `);
 });
 
-app.listen(PORT, '127.0.0.1', () => {
-    console.log(`Server is running on http://127.0.0.1:${PORT}`);
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
 });
